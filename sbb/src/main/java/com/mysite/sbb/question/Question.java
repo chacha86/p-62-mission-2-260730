@@ -30,7 +30,8 @@ public class Question {
     private LocalDateTime createdDate;
 
     @OneToMany(mappedBy = "question",
-                cascade = CascadeType.REMOVE)
+                cascade = CascadeType.ALL,
+                orphanRemoval = true)
     private List<Answer> answers = new ArrayList<>();
 
     public Question() {}
