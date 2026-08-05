@@ -21,6 +21,7 @@ repositories {
 val mockitoAgent by configurations.creating
 
 dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-validation")
     annotationProcessor("org.projectlombok:lombok")
     compileOnly("org.projectlombok:lombok")
     developmentOnly("org.springframework.boot:spring-boot-devtools")

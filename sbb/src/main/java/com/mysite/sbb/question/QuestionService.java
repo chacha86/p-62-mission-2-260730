@@ -19,4 +19,9 @@ public class QuestionService {
         return questionRepository.findById(id).orElseThrow(() ->
                 new DataNotFoundException("question not found"));
     }
+
+    public Question create(String subject, String content) {
+        Question q = new Question(subject, content);
+        return questionRepository.save(q);
+    }
 }
