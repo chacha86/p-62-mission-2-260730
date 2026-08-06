@@ -26,10 +26,12 @@ public class QuestionController {
     private final UserService userService;
 
     @GetMapping("/list")
-    public String list(Model model, @RequestParam(value = "page",
-    defaultValue = "0") int page) {
-        Page<Question> paging = questionService.getList(page);
+    public String list(Model model,
+                       @RequestParam(value = "page", defaultValue = "0") int page,
+                       @RequestParam(value = "kw", defaultValue = "") String keyword) {
+        Page<Question> paging = questionService.getList(page, keyword);
         model.addAttribute("paging", paging);
+        model.addAttribute("kw", keyword);
         return "question_list";
     }
 
