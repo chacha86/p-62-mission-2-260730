@@ -46,4 +46,10 @@ public class QuestionService {
     public void delete(Question question) {
         questionRepository.delete(question);
     }
+
+    @Transactional
+    public void vote(Question question, SiteUser siteUser) {
+        question.getVoters().add(siteUser);
+        questionRepository.save(question);
+    }
 }

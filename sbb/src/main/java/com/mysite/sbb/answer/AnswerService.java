@@ -33,4 +33,10 @@ public class AnswerService {
     public void delete(Answer answer) {
         this.answerRepository.delete(answer);
     }
+
+    @Transactional
+    public void vote(Answer answer, SiteUser siteUser) {
+        answer.getVoters().add(siteUser);
+        this.answerRepository.save(answer);
+    }
 }
