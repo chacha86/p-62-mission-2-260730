@@ -34,11 +34,15 @@ public class AnswerController {
                                @Valid AnswerForm answerForm,
                                BindingResult bindingResult,
                                Principal principal) {
-        if (bindingResult.hasErrors()) return "answer_form";
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("question", questionService.getQuestion(id));
+            return "answer_form";
+        }
         Question question = this.questionService.getQuestion(id);
         SiteUser siteUser = userService.getUser(principal.getName());
-        this.answerService.create(question, answerForm.getContent(), siteUser);
-        return String.format("redirect:/question/detail/%s", question.getId());
+        Answer answer = answerService.create(question, answerForm.getContent(), siteUser);
+        return String.format("redirect:/question/detail/%s#answer_%s",
+                question.getId(), answer.getId());
     }
 
     @PreAuthorize("isAuthenticated()")
@@ -58,15 +62,17 @@ public class AnswerController {
     @PostMapping("/modify/{id}")
     public String answerModify(@Valid AnswerForm answerForm, BindingResult bindingResult,
                                @PathVariable("id") Integer id, Principal principal) {
-        if (bindingResult.hasErrors()) return "answer_form";
+        if (bindingResult.hasErrors()) {
+            return "answer_form";
+        }
         Answer answer = answerService.getAnswer(id);
         if (!answer.getAuthor().getUsername().equals(principal.getName())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "수정 권한이 없습니다.");
         }
         answerService.modify(answer, answerForm.getContent());
-        return String.format("redirect:/question/detail/%s",
-                answer.getQuestion().getId());
+        return String.format("redirect:/question/detail/%s#answer_%s",
+                answer.getQuestion().getId(), answer.getId());
     }
 
     @PreAuthorize("isAuthenticated()")
@@ -78,8 +84,8 @@ public class AnswerController {
                     "삭제 권한이 없습니다.");
         }
         answerService.delete(answer);
-        return String.format("redirect:/question/detail/%s",
-                answer.getQuestion().getId());
+        return String.format("redirect:/question/detail/%s#answer_%s",
+                answer.getQuestion().getId(), answer.getId());
     }
 
     @PreAuthorize("isAuthenticated()")
