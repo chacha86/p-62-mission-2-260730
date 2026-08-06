@@ -8,6 +8,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,16 +30,19 @@ public class QuestionService {
                 new DataNotFoundException("question not found"));
     }
 
+    @Transactional
     public Question create(String subject, String content, SiteUser author) {
         Question q = new Question(subject, content, author);
         return questionRepository.save(q);
     }
 
+    @Transactional
     public Question modify(Question question, String subject, String content) {
         question.modify(subject, content);
         return questionRepository.save(question);
     }
 
+    @Transactional
     public void delete(Question question) {
         questionRepository.delete(question);
     }
