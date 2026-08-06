@@ -1,6 +1,7 @@
 package com.mysite.sbb.question;
 
 import com.mysite.sbb.DataNotFoundException;
+import com.mysite.sbb.user.SiteUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -28,8 +29,17 @@ public class QuestionService {
                 new DataNotFoundException("question not found"));
     }
 
-    public Question create(String subject, String content) {
-        Question q = new Question(subject, content);
+    public Question create(String subject, String content, SiteUser author) {
+        Question q = new Question(subject, content, author);
         return questionRepository.save(q);
+    }
+
+    public Question modify(Question question, String subject, String content) {
+        question.modify(subject, content);
+        return questionRepository.save(question);
+    }
+
+    public void delete(Question question) {
+        questionRepository.delete(question);
     }
 }

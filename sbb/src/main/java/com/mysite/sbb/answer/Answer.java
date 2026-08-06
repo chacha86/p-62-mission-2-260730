@@ -1,10 +1,12 @@
 package com.mysite.sbb.answer;
 
 import com.mysite.sbb.question.Question;
+import com.mysite.sbb.user.SiteUser;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
@@ -24,13 +26,20 @@ public class Answer {
     @CreatedDate
     private LocalDateTime createdDate;
 
+    @LastModifiedDate
+    private LocalDateTime modifiedDate;
+
     @ManyToOne
     private Question question;
 
+    @ManyToOne
+    private SiteUser author;
+
     public Answer() {}
 
-    public Answer(String content, Question question) {
+    public Answer(String content, Question question, SiteUser author) {
         this.content = content;
         this.question = question;
+        this.author = author;
     }
 }

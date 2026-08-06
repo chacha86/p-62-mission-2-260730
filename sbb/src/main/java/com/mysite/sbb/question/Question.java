@@ -1,10 +1,12 @@
 package com.mysite.sbb.question;
 
 import com.mysite.sbb.answer.Answer;
+import com.mysite.sbb.user.SiteUser;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
@@ -29,14 +31,26 @@ public class Question {
     @CreatedDate
     private LocalDateTime createdDate;
 
+    @LastModifiedDate
+    private LocalDateTime modifiedDate;
+
     @OneToMany(mappedBy = "question",
                 cascade = CascadeType.ALL,
                 orphanRemoval = true)
     private List<Answer> answers = new ArrayList<>();
 
+    @ManyToOne
+    private SiteUser author;
+
     public Question() {}
 
-    public Question(String subject, String content) {
+    public Question(String subject, String content, SiteUser author) {
+        this.subject = subject;
+        this.content = content;
+        this.author = author;
+    }
+
+    public void modify(String subject, String content) {
         this.subject = subject;
         this.content = content;
     }

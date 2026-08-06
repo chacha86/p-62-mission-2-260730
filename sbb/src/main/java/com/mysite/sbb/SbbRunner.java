@@ -24,8 +24,7 @@ public class SbbRunner implements ApplicationRunner {
     @Override
     @Transactional
     public void run(@NonNull ApplicationArguments args) {
-        init();
-
+//        init();
     }
 
     @Transactional
@@ -51,7 +50,8 @@ public class SbbRunner implements ApplicationRunner {
         for (int i = 1; i <= 300; i++) {
             String subject = String.format("테스트 데이터: [%03d]", i);
             String content = "냉무";
-            this.questionRepository.save(new Question(subject, content));
+
+            this.questionRepository.save(new Question(subject, content, null));
         }
     }
 }
