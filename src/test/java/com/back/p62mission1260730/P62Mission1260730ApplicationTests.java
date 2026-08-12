@@ -4,6 +4,7 @@ import com.back.p62mission1260730.answer.Answer;
 import com.back.p62mission1260730.answer.AnswerRepository;
 import com.back.p62mission1260730.question.Question;
 import com.back.p62mission1260730.question.QuestionRepository;
+import com.back.p62mission1260730.question.QuestionService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +25,20 @@ class P62Mission1260730ApplicationTests {
     private QuestionRepository questionRepository;
 
     @Autowired
+    private QuestionService questionService;
+
+    @Autowired
     private AnswerRepository answerRepository;
+
+    @Test
+    @DisplayName("대량 데이터")
+    void t0() {
+        for (int i = 1; i <= 300; i++) {
+            String subject = String.format("테스트 데이터입니다:[%03d]", i);
+            String content = "내용무";
+            this.questionService.create(subject, content);
+        }
+    }
 
     @Test
     @DisplayName("질문 데이터 저장하기")
