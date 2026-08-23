@@ -17,13 +17,14 @@ public class AnswerService {
 	
 	private final AnswerRepository answerRepository;
 	
-	public void create(Question question, String cotent, SiteUser author) {
+	public Answer create(Question question, String cotent, SiteUser author) {
 		Answer answer = new Answer();
 		answer.setContent(cotent);
 		answer.setCreateDate(LocalDateTime.now());
 		answer.setQuestion(question);
 		answer.setAuthor(author);
 		this.answerRepository.save(answer);
+		return answer;
 	}
 	
 	public Answer getAnswer(Integer id) {
