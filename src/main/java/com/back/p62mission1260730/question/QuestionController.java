@@ -1,5 +1,6 @@
 package com.back.p62mission1260730.question;
 
+import com.back.p62mission1260730.CommonUtil;
 import com.back.p62mission1260730.answer.AnswerForm;
 import com.back.p62mission1260730.user.SiteUser;
 import com.back.p62mission1260730.user.UserService;
@@ -23,7 +24,8 @@ public class QuestionController {
 
     private final QuestionService questionService;
     private final UserService userService;
-
+    private final CommonUtil commonUtil;
+    
     @GetMapping("/list")
     public String list(Model model, @RequestParam(value="page", defaultValue = "0") int page){
         Page<Question> paging = this.questionService.getList(page);
@@ -36,6 +38,8 @@ public class QuestionController {
     public String detail(Model model, @PathVariable int id, AnswerForm answerForm){
         Question question = this.questionService.getQuestion(id);
         model.addAttribute("question", question);
+        model.addAttribute("markdownContent",
+                commonUtil.markdown(question.getContent()));
 
         return "question_detail";
     }

@@ -36,7 +36,7 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testAnnotationProcessor("org.projectlombok:lombok")
     implementation ("org.springframework.boot:spring-boot-starter-data-jpa")
-
+    implementation("org.commonmark:commonmark:0.29.0")
 }
 
 tasks.withType<Test> {
