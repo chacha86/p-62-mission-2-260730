@@ -1,6 +1,7 @@
 package com.back.p62mission1260730.question;
 
 import com.back.p62mission1260730.answer.Answer;
+import com.back.p62mission1260730.user.SiteUser;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -28,4 +29,7 @@ public class Question {
 
     @OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE)
     private List<Answer> answerList = new ArrayList<>();
+
+    @ManyToOne
+    private SiteUser author;
 }

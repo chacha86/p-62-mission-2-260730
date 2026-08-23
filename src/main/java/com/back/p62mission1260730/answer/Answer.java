@@ -1,6 +1,7 @@
 package com.back.p62mission1260730.answer;
 
 import com.back.p62mission1260730.question.Question;
+import com.back.p62mission1260730.user.SiteUser;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,4 +24,7 @@ public class Answer {
 
     @ManyToOne
     private Question question;
+
+    @ManyToOne
+    private SiteUser author;
 }
