@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.mysite.sbb.CommonUtil;
 import com.mysite.sbb.answer.AnswerForm;
 import com.mysite.sbb.user.SiteUser;
 import com.mysite.sbb.user.UserService;
@@ -29,6 +30,7 @@ public class QuestionController {
 	
 	private final QuestionService questionService;
 	private final UserService userService;
+	private final CommonUtil commonUtil;
 	
 	@GetMapping("/list")
 	public String list(Model model, @RequestParam(value="page", defaultValue="0") int page) {
@@ -39,9 +41,18 @@ public class QuestionController {
 	
 	@GetMapping(value = "/detail/{id}")
 	public String detail(Model model, @PathVariable("id") Integer id, AnswerForm answerForm) {
-		Question question = this.questionService.getQuestion(id);
-		model.addAttribute("question", question);
-		return "question_detail";
+	    Question question = this.questionService.getQuestion(id);
+
+	    model.addAttribute("question", question);
+	    model.addAttribute("questionContentHtml",
+	            commonUtil.markdown(question.getContent()));
+
+	    model.addAttribute("answerContentHtmlList",
+	            question.getAnswerList().stream()
+	                    .map(answer -> commonUtil.markdown(answer.getContent()))
+	                    .toList());
+
+	    return "question_detail";
 	}
 	
 	@PreAuthorize("isAuthenticated()")
